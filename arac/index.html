@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Deneyap aracının adım adım kurulum simülasyonu: parçalar 3B sahnede teker teker yerine takılır.">
+<title>Araç kurulum simülasyonu</title>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="kablo-rehber.css">
+<style>
+  /* sentez-8 adım modu (12-14 süsleme); çubuk/çip/panel biçimleri site.css'ten */
+  .s7-not { border-left: 4px solid var(--not-cizgi); background: var(--not); padding: 10px 12px; border-radius: 6px; }
+  .s8-taslak { margin-left: 8px; padding: 1px 7px; border: 1px dashed var(--vurgu); border-radius: 999px; color: var(--vurgu);
+    font-size: 11px; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
+  .s8-soluk { color: var(--soluk); margin-top: -4px; }
+  .s8-kisa { margin-top: 26px; color: var(--soluk); font-size: .8rem; line-height: 1.5; }
+  .s8-yap { padding-left: 1.3em; } .s8-yap li { margin: 0 0 8px; line-height: 1.5; }
+  .s8-basla { display: block; width: 100%; margin-top: 18px; padding: 12px 16px; border: 0; border-radius: 10px;
+    background: var(--vurgu); color: var(--vurgu-yazi); font: inherit; font-weight: 600; cursor: pointer; }
+  .s8-basla:hover { filter: brightness(1.08); }
+  .s8-olcu { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 14px 0 0; }
+  .s8-olcu dt { color: var(--soluk); } .s8-olcu dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .panel h2 { animation: s8-gel .35s ease-out; }
+  @keyframes s8-gel { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .panel h2 { animation: none; } }
+</style>
+<script>
+  /* seçilen tema ilk boyamadan önce (yoksa sistem teması); const blokta kalır, global ad bırakmaz */
+  try { const t = localStorage.getItem('arac-sim-tema'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="../ortak/tum-makineler.css">
+<link rel="icon" href="../favicon.svg">
+</head>
+<body>
+<div class="uygulama" id="uygulama" data-ekran="s7">
+
+  <header class="ust">
+    <h1 class="gizli">Araç kurulum simülasyonu</h1>
+    <a class="tum-makineler" href="../index.html" aria-label="Bütün makineler" title="Bütün makineler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg><span>Bütün makineler</span></a>
+    <a class="marka" href="#" id="marka">Deneyap aracı<span class="s8-taslak" title="sentez-8 tasarımı, metinler taslak">TASLAK</span></a>
+    <nav class="cubuk" id="cubuk" aria-label="Adımlar"></nav>
+    <button class="ikon-dugme" id="tema" type="button" aria-label="Koyu tema" aria-pressed="false" title="Koyu tema">
+      <svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg>
+      <svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>
+  </header>
+
+  <main class="govde">
+    <section class="sahne" id="sahne" aria-label="Aracın 3B görünümü">
+      <canvas id="tuval" role="img" aria-label="Aracın 3B görünümü"></canvas>
+      <div class="etiketler" id="etiketler" aria-hidden="true"></div>
+      <p class="durum-yazi" id="durum-yazi">Model yükleniyor…</p>
+      <div class="sahne-arac" id="sahne-arac">
+        <button class="ikon-dugme" id="tekrar" type="button" aria-label="Adımı tekrar oynat" title="Tekrar oynat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>
+        </button>
+        <button class="ikon-dugme" id="sifirla" type="button" aria-label="Görünüşü sıfırla (R)" title="Görünüşü sıfırla (R)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4.5"/></svg>
+        </button>
+      </div>
+      <div class="gorunusler" id="gorunusler" role="group" aria-label="Kılavuzdaki açılar"></div>
+      <p class="ipucu" id="ipucu" hidden></p>
+    </section>
+
+    <section class="panel" id="panel" tabindex="-1">
+      <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <button class="gezin" id="onceki" type="button"><span aria-hidden="true">←</span> Önceki</button>
+    <span class="sayac" id="sayac" aria-live="polite"></span>
+    <button class="gezin ileri" id="sonraki" type="button">Sonraki <span aria-hidden="true">→</span></button>
+  </footer>
+
+</div>
+
+<script defer src="vendor/three-paket.min.js"></script>
+<!-- adım modu (sentez-6) geçici kapalı: kilavuz-veri.js + site.js yüklenmiyor -->
+<script defer src="model/arac-model.js" id="model-betik"></script>
+<script defer src="kablo-veri.js"></script>
+<script defer src="arac-kablo.js"></script>
+<script defer src="sentez8-adim.js"></script>
+</body>
+</html>

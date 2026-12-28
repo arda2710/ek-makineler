@@ -1,0 +1,16 @@
+Araç kurulum sitesi: kullanılan dış kaynaklar ve lisansları
+===========================================================
+
+1) 3B görünüm: three.js r186 + GLTFLoader, OrbitControls, BufferGeometryUtils (vendor/three-paket.min.js)
+   Kaynak: https://threejs.org   Lisans: MIT, © 2010-2026 three.js authors. Tam metin: vendor/LISANS-three.txt
+
+2) LEGO® uyumlu parça biçimleri: LDraw.org Parts Library (model/arac-model.js)
+   Kaynak: https://library.ldraw.org   Lisans: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+   Değiştirildi: milimetreye ölçeklendi, eksenleri çevrildi, üçgenlere bölündü.
+   Parça yazarları LDraw kitaplığındaki .dat dosyalarında yazar; öbür makinelerle ortak parçaların yazarları
+   ../bariyer/vendor/LISANSLAR.txt ve ../vinc/vendor/LISANSLAR.txt içinde adlarıyla listelidir.
+
+3) Deneyap kart ve modül görünümleri Deneyap'ın 3B modellerinden sadeleştirildi.
+
+4) LEGO® ve Technic, bu çalışmayı desteklemeyen LEGO Group şirketlerinin ticari markalarıdır. LDraw™ James Jessiman
+   mirasının ticari markasıdır. Bu site bağımsız bir eğitim çalışmasıdır.

@@ -1,0 +1,57 @@
+İki Katlı Asansör kurulum sitesi: kullanılan dış kaynaklar ve lisansları
+========================================================================
+
+Bu dosya site klasörüyle (vendor/ içinde) birlikte taşınır; silmeyin.
+
+1) 3B görünüm: three.js
+   Dosya   : vendor/three-paket.min.js
+   Sürüm   : three.js r186 (0.186.1) + GLTFLoader, OrbitControls, BufferGeometryUtils
+   Kaynak  : https://threejs.org
+   Lisans  : MIT Lisansı — Copyright © 2010-2026 three.js authors
+   Tam metin: vendor/LISANS-three.txt
+
+2) LEGO® uyumlu parça biçimleri: LDraw.org Parts Library
+   Dosya   : model/model.js (10 parça)
+   Sürüm   : güncelleme 2026-10 (yel değirmeni parçaları complete.zip; yeni parçalar tek dosya indirmesi 2026-10-20/29)
+   Kaynak  : https://library.ldraw.org
+   Lisans  : CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+             2780, 41239, 32526: "CC BY 2.0 and CC BY 4.0"
+             — https://creativecommons.org/licenses/by/2.0/
+   Değiştirildi: milimetreye ölçeklendi, eksenleri çevrildi (+Y yukarı), üçgenlere bölündü,
+   normaller hesaplandı. Özgün değişiklik geçmişi özgün .dat dosyalarındadır.
+   Eserler lisansların garanti reddiyle, "olduğu gibi" sunulur.
+
+   Parça  | LDraw dosyası    | Başlık                                              | Yazar                    | Lisans
+   39794  | parts/39794.dat  | Technic Beam 11 x 7 with Open Center 9 x 5          | Philippe Hurbain [Philo] | CC BY 4.0
+   2780   | parts/2780.dat   | Technic Pin with Friction and Slots                 | Guy Vivan [guyvivan]     | CC BY 2.0 and CC BY 4.0
+   41239  | parts/41239.dat  | Technic Beam 13                                     | Guy Vivan [guyvivan]     | CC BY 2.0 and CC BY 4.0
+   64179  | parts/64179.dat  | Technic Beam 7 x 5 with Open Center 5 x 3           | Santeri Piippo [arezey]  | CC BY 4.0
+   6558   | parts/6558.dat   | Technic Pin Long with Friction and Slot             | James Jessiman           | CC BY 4.0
+   32526  | parts/32526.dat  | Technic Beam 3 x 5 Bent 90                          | Jonathan P. Brown        | CC BY 2.0 and CC BY 4.0
+   87083  | parts/87083.dat  | Technic Axle 4 with Stop                            | Philippe Hurbain [Philo] | CC BY 4.0
+   32123b | parts/32123b.dat | Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced | J.C. Tchang [tchang]     | CC BY 4.0
+   40490  | parts/40490.dat  | Technic Beam 9                                      | Ross Crawford [rosco]    | CC BY 4.0
+   3713   | parts/3713.dat   | Technic Bush with Two Flanges                       | James Jessiman           | CC BY 4.0
+
+   Alt dosyalarla birlikte katkıcılar (28): Adriano Aicardi, Alex Taylor [anathema], Chris Dee [cwdee],
+   Donald Sutter [technog], Gerald Lasser [GeraldLasser], Guy Vivan [guyvivan], J.C. Tchang [tchang], James
+   Jessiman, Jens Brühl [jb70], Jonathan P. Brown, Magnus Forsberg [MagFors], Marc Klein [marckl], Mark
+   Kennedy [mkennedy], Massimo Maso [Sirio], Max Martin Richter [MMR1988], Max Murtazin [SwampKryakwa],
+   Niels Karsdorp [nielsk], Orion Pobursky [OrionP], Owen Burgoyne [C3POwen], Paul Easter [pneaster],
+   Philippe Hurbain [Philo], Ralf Kochanowski [rkoch], Ross Crawford [rosco], Santeri Piippo [arezey],
+   Steffen [Steffen], Steve Bliss [sbliss], Tim Gould [timgould], Willy Tschager [Holly-Wood]
+
+3) Deneyap kart ve modül görünümleri
+   Dosya   : model/model.js (Deneyap Kart Mini v2, Deneyap Çift Kanallı Motor Sürücü)
+   Deneyap'ın 3B modellerinden sadeleştirildi. Bu modeller için yayımlanmış bir kullanım koşulu bulunmuyor.
+
+4) Bu projenin kendi parçaları
+   3B basılı tabla ve modül ara parçası; breadboard, powerbank, USB-C fişi ve Geekservo motorun temsili
+   modelleri; HC-SR04 sensör, tutucu, direnç, buton ve jumper uçları (ölçülerden çizildi).
+   Karton bina, kabin zemini ve benzetimdeki yolcu kodla ya da ölçülerden çizildi.
+
+5) Markalar
+   LEGO® ve Technic, bu çalışmayı desteklemeyen, yetkilendirmeyen ve onaylamayan LEGO Group şirketlerinin
+   ticari markalarıdır. LDraw™, James Jessiman mirasının sahip olduğu ve lisansladığı ticari markadır.
+   Bu site bağımsız bir eğitim çalışmasıdır; Deneyap ya da T3 Vakfı tarafından hazırlanmamış,
+   onaylanmamıştır. "Deneyap" ve "Deneyap Kart" adları üzerindeki haklar sahiplerinindir.

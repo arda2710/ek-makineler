@@ -1,0 +1,168 @@
+/* kol.css — "Dene" ekranı (sanal kumanda kolu). Sözleşme SOZLESME.md §8: yalnız .kol-* sınıfları, renkler yalnız
+   var(--…) / transparent / currentColor / inherit. Sahip: F5a/kol-demo. */
+
+.kol { --kol-taban: 168px; --kol-topuz-boy: 64px; --kol-r: calc((var(--kol-taban) - var(--kol-topuz-boy)) / 2); }
+.kol-baslik { margin-top: 0; }
+/* S9/B4: iki bölüm — "Ekranda dene (benzetim)" ve "Gerçek modelde dene" */
+.kol-bolum { margin: 0 0 14px; }
+.kol-bolum-baslik { margin: 0 0 6px; }
+.kol-bolum-gercek { margin-top: 18px; padding-top: 10px; border-top: 2px solid var(--cizgi); }
+
+/* ---------------------------------------------------------------- kol + göstergeler */
+/* align-items: flex-start — gösterge yazısı satır değiştirince kol tabanı yerinden oynamasın (sürüklerken kayardı) */
+.kol-duzen { display: flex; align-items: flex-start; gap: 16px; margin: 4px 0 8px; }
+.kol-saha { flex: 0 0 auto; }
+.kol-taban {
+  position: relative; width: var(--kol-taban); height: var(--kol-taban); border-radius: 50%;
+  background: var(--kod); border: 2px solid var(--cizgi);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab;
+}
+.kol-taban.kol-tutuluyor { cursor: grabbing; border-color: var(--vurgu); }
+/* ölü bölge: ileriEsik..geriEsik bandı (oranlar kol.js'ten: --kol-olu-ust / --kol-olu-alt) */
+.kol-olu {
+  position: absolute; left: 14%; right: 14%;
+  top: calc(50% - var(--kol-olu-ust, .12) * var(--kol-r));
+  bottom: calc(50% - var(--kol-olu-alt, .11) * var(--kol-r));
+  border-top: 1px dashed var(--soluk); border-bottom: 1px dashed var(--soluk);
+  display: grid; place-items: center; pointer-events: none;
+}
+/* S9/B5: "durur" etiketi bandın solunda, topuzun yanında (eşik çizgisinin ötesine düşmesin) */
+.kol-olu span { justify-self: start; margin-left: -4px; font-size: 12px; color: var(--soluk); line-height: 1; }
+.kol-yon {
+  position: absolute; left: 0; right: 0; text-align: center; font-size: 12px; font-weight: 600; line-height: 1;
+  color: var(--soluk); pointer-events: none;
+}
+/* S9/B5: kalkış eşiği — topuzun merkezi bu çizgiyi geçince benzetimde kanat döner (oranlar kol.js: --kol-esik-ust/alt) */
+.kol-esik {
+  position: absolute; left: 10%; right: 10%; height: 0; border-top: 2px solid var(--vurgu); pointer-events: none;
+}
+.kol-esik-ust { top: calc(50% - var(--kol-esik-ust, .5) * var(--kol-r)); }
+.kol-esik-alt { top: calc(50% + var(--kol-esik-alt, .5) * var(--kol-r)); }
+/* S10 (S9 inceleme-cocuk Y5): etiket kendi zeminini taşır — turuncu yazı --kod zemininde 4,37:1 kalıyordu, --yuzey'de ≥ 4,5:1 */
+.kol-esik span {
+  position: absolute; left: 50%; transform: translateX(-50%); padding: 1px 4px; border-radius: 3px;
+  font-size: 12px; font-weight: 600; line-height: 1; text-align: center;
+  color: var(--vurgu); background: var(--yuzey); white-space: nowrap;
+}
+.kol-esik-ust span { bottom: 2px; }
+.kol-esik-alt span { top: 2px; }
+.kol-esik-not { margin: 0 0 8px; font-size: .9rem; }
+.kol-yon-ust { top: 6px; }
+.kol-yon-alt { bottom: 6px; }
+.kol-topuz {
+  position: absolute; left: calc(50% - var(--kol-topuz-boy) / 2); top: calc(50% - var(--kol-topuz-boy) / 2);
+  width: var(--kol-topuz-boy); height: var(--kol-topuz-boy); border-radius: 50%;
+  background: var(--yuzey); border: 3px solid var(--yazi); box-shadow: var(--golge);
+  transform: translate(calc(var(--kol-x, 0) * var(--kol-r)), calc(var(--kol-y, 0) * var(--kol-r) * -1));
+  transition: transform .14s ease-out;
+}
+.kol-topuz::after {             /* topuzun ortasındaki çukur (gerçek kolun düğmesi) */
+  content: ""; position: absolute; inset: 30%; border-radius: 50%; background: var(--cizgi);
+}
+.kol-tutuluyor .kol-topuz { transition: none; }
+.kol-topuz:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 3px; }
+.kol[data-yon="ileri"] .kol-topuz, .kol[data-yon="geri"] .kol-topuz { border-color: var(--vurgu); }
+.kol[data-mod="ruzgar"] .kol-topuz { border-style: dashed; }
+
+.kol-gosterge { flex: 1 1 auto; min-width: 0; margin: 0; display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+.kol-gosterge-satir { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.kol-gosterge dt { flex: 0 0 auto; min-width: 4.2em; color: var(--soluk); font-size: .9rem; }
+.kol-gosterge dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.kol-gosterge .kol-hiz-sayi { font-size: 2rem; line-height: 1.1; color: var(--vurgu); }
+.kol[data-mod="ruzgar"] .kol-gosterge #kol-mod { color: var(--vurgu); }
+
+.kol-tus { margin: 0 0 10px; font-size: .85rem; color: var(--soluk); }
+
+/* ---------------------------------------------------------------- düğme (rüzgâr modu) */
+.kol-dugme-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 6px 0 10px; }
+.kol-dugme {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px;
+  border: 1px solid var(--cizgi); border-radius: var(--yaricap, 8px); background: var(--yuzey); color: var(--yazi);
+  cursor: pointer; font-weight: 600;
+}
+.kol-dugme:hover { border-color: var(--vurgu); }
+.kol-dugme-isaret { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--soluk); background: transparent; }
+.kol-dugme[aria-pressed="true"] { background: var(--vurgu-soluk); border-color: var(--vurgu); }
+.kol-dugme[aria-pressed="true"] .kol-dugme-isaret { background: var(--vurgu); border-color: var(--vurgu); }
+.kol-dugme-not { font-size: .85rem; color: var(--soluk); }
+.kol-taslak-not { font-size: .85rem; color: var(--soluk); margin: 0 0 10px; }
+
+/* ---------------------------------------------------------------- notlar, adımlar */
+.kol-tahmin p { margin: 4px 0; }
+/* S9/B11: teknik ayrıntı "Öğretmen için" kapalı kutusunda */
+.kol-ogretmen { margin: 6px 0 2px; }
+.kol-ogretmen > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.kol-ogretmen p { font-size: .88rem; }
+.kol-soluk { color: var(--soluk); }
+.kol-kucuk-yazi { font-size: .8rem; margin: 4px 0 0; }
+.kol-adimlar { padding-left: 1.4em; margin: 6px 0; }
+.kol-adimlar li { margin: 2px 0; }
+.kol-beklenen { margin: 6px 0 10px; }
+
+/* ---------------------------------------------------------------- sanal Seri Monitör */
+.kol-seri-bas { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 14px; }
+.kol-seri-bas h4 { margin: 0; font-size: 1rem; }
+.kol-seri-bas > .kol-soluk { font-size: .85rem; }
+.kol-seri-dugmeler { margin-left: auto; display: inline-flex; gap: 6px; }
+.kol-kucuk {
+  min-height: 32px; min-width: 32px; padding: 4px 10px; border: 1px solid var(--cizgi); border-radius: 6px;
+  background: var(--yuzey); color: var(--yazi); cursor: pointer; font-size: .85rem;
+}
+.kol-kucuk:hover { border-color: var(--vurgu); }
+.kol-kucuk[aria-pressed="true"] { background: var(--vurgu-soluk); border-color: var(--vurgu); }
+.kol-seri {
+  margin: 6px 0 0; padding: 8px 10px; height: 10.5em; overflow: auto; white-space: pre;
+  background: var(--kod); color: var(--yazi); border: 1px solid var(--cizgi); border-radius: 6px;
+  font-family: var(--yazi-kod); font-size: 13px; line-height: 1.45;
+}
+
+/* ---------------------------------------------------------------- sahne üstü hız rozeti (#sahne-ust içinde) */
+.kol-rozet {
+  position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px);
+  display: grid; gap: 1px; padding: 6px 10px; border-radius: var(--yaricap, 8px);
+  background: var(--etiket-zemin); color: var(--yazi); border: 1px solid var(--cizgi); box-shadow: var(--golge);
+  font-size: 13px; line-height: 1.3; font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.kol-rozet-hiz { font-weight: 700; font-size: 15px; }
+.kol-rozet-rpm, .kol-rozet-az { color: var(--soluk); font-size: 12px; }
+
+/* ---------------------------------------------------------------- dar ekran (telefon): kol + hız ilk bakışta */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  /* S9/B5: telefonda topuz yolu (taban − 2 px kenar ×2 − topuz) 160 px */
+  .kol { --kol-taban: 220px; --kol-topuz-boy: 56px; }
+  .kol-baslik { margin-bottom: 4px; }
+  .kol-duzen { gap: 12px; margin-top: 0; }
+  .kol-gosterge .kol-hiz-sayi { font-size: 1.7rem; }
+  .kol-gosterge dt { min-width: 3.6em; }
+  .kol-seri { height: 8.5em; font-size: 12px; }
+}
+/* dokunmatikte klavye ipucu yer kaplamasın (aria-describedby gizli öğeden de okunur) */
+@media (pointer: coarse) {
+  .kol-tus { display: none; }
+  .kol-kucuk { min-height: 40px; min-width: 40px; }            /* sözleşme T: dokunma hedefi >= 40x40 */
+  .kol-ogretmen > summary, .kol-kilavuz > summary { min-height: 40px; }
+}
+/* dar telefonda taban tam genişlik alır, göstergeler altına iner (yol 160 px korunur) */
+@media (max-width: 420px) {
+  .kol-duzen { flex-wrap: wrap; }
+  .kol-saha { flex: 1 1 100%; display: flex; justify-content: center; }
+  .kol-gosterge { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 10px; }
+  .kol-gosterge-satir:first-child { grid-column: 1 / -1; }
+}
+/* kısa yatay ekranda (≤ 420 px yükseklik) taban küçülür: topuz kaydırmadan görünsün */
+@media (max-height: 420px) and (orientation: landscape) {
+  .kol { --kol-taban: 168px; --kol-topuz-boy: 52px; }
+}
+@media (max-width: 340px) {
+  .kol { --kol-taban: 212px; --kol-topuz-boy: 48px; }
+  .kol-duzen { gap: 8px; }
+}
+
+/* hareket azaltma: topuz anında ortaya (site.css'in genel kuralına ek, açıkça) */
+@media (prefers-reduced-motion: reduce) {
+  .kol-topuz { transition: none; }
+}
+/* sözleşme H: kullanıcının seçtiği hareket tercihi (html[data-hareket]) medya sorgusunu ezer */
+:root[data-hareket="azalt"] .kol-topuz { transition: none; }
+:root[data-hareket="tam"] .kol-topuz { transition: transform .14s ease-out; }
+:root[data-hareket="tam"] .kol-tutuluyor .kol-topuz { transition: none; }

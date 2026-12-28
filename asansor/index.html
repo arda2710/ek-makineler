@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr" data-proje="iki-katli-asansor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="LEGO® Technic ve Deneyap ile iki katlı asansör: 3B adım adım kurulum ve Kata çağır benzetimi. İnternetsiz çalışır.">
+<title>İki Katlı Asansör</title>
+<!-- Sözleşme: SOZLESME.md + SOZLESME-ONERI.md (P1–P5, P7–P10). Sıra: site.css (belirteçler + iskelet) → ders.css; kol.css yok (Dene ekranı yok, P4) -->
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="ders.css">
+<link rel="stylesheet" href="kablo-rehber.css">
+<link rel="stylesheet" href="asansor.css">
+<script>
+  /* seçilen tema ilk boyamadan önce (yoksa sistem teması); let blokta kalır, global ad bırakmaz.
+     P1 (SOZLESME-ONERI): anahtar projeye göre (<html data-proje>, yoksa 'yel'). P5: adresteki ?tema=light|dark
+     (portal kabuğunun teması) saklanan seçimin önüne geçer, saklanmaz */
+  {
+    let t = null;
+    try { t = new URLSearchParams(location.search).get('tema'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      try { t = localStorage.getItem((document.documentElement.getAttribute('data-proje') || 'yel') + '-sim-tema'); } catch (e) {}
+    }
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  }
+  /* hareket tercihi (SOZLESME.md §9 H): saklanan seçim, yoksa sistemin prefers-reduced-motion'ı; ilk boyamadan önce */
+  {
+    let h = null;
+    /* P1 (SOZLESME-ONERI): anahtar projeye göre */
+    try { h = localStorage.getItem((document.documentElement.getAttribute('data-proje') || 'yel') + '-hareket'); } catch (e) {}
+    if (h !== 'azalt' && h !== 'tam') {
+      try { h = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'azalt' : 'tam'; } catch (e) { h = 'tam'; }
+    }
+    document.documentElement.dataset.hareket = h;
+  }
+  /* §9 D: site.js hiç çalışmadıysa (dosya yok/bozuk) Başla kapalı kalır; ne yapılacağı yazılır */
+  window.addEventListener('load', function () {
+    if (window.YELSITE) return;
+    const c = document.getElementById('giris-cumle'), d = document.getElementById('durum-yazi');
+    const m = 'Sayfa açılamadı (site.js çalışmadı). Bir yetişkine haber ver.';
+    if (c) c.textContent = m;
+    if (d) { d.hidden = false; d.textContent = 'Sayfa açılamadı.'; }
+  });
+</script>
+<link rel="stylesheet" href="../ortak/tum-makineler.css">
+<link rel="icon" href="../favicon.svg">
+</head>
+<body>
+<div class="uygulama" id="uygulama" data-ekran="giris" data-tur="giris" data-sahne="model" data-asama="">
+
+  <header class="ust" id="ust">
+    <h1 class="gizli" id="ekran-baslik">İki Katlı Asansör</h1>
+    <a class="tum-makineler" href="../index.html" aria-label="Bütün makineler" title="Bütün makineler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg><span>Bütün makineler</span></a>
+    <a class="marka" href="#" id="marka">İki Katlı Asansör</a>
+    <!-- YEL.taslak iken her ekranda görünür (SOZLESME.md §3.0); girişte aynısı giriş katmanında -->
+    <span class="taslak taslak-rozet" id="taslak-rozet" title="Taslak: gerçek parçalarla henüz denenmedi, onaydan sonra kesinleşir" hidden>TASLAK</span>
+    <nav class="cubuk" id="cubuk" aria-label="Kurulum aşamaları"></nav>
+    <button class="ikon-dugme" id="tema" type="button" aria-label="Koyu tema" aria-pressed="false" title="Koyu tema">
+      <svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg>
+      <svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>
+    <!-- §9 H: hareket düğmesi; aria-pressed="true" = hareket açık (kanat döner, adımlar canlandırılır). Görünür yazı
+         (.dugme-yazi, site.js "Hareket açık/kapalı" yazar) girişte ve geniş ekranda görünür; aria-label site.js ile görünür yazıya eşitlenir (S10 Y1, Y2; WCAG 2.5.3).
+         HTML'de hidden: site.js tıklamayı bağlayınca açar (site.js/veri.js açılamazsa girişte ölü düğme görünmesin) -->
+    <button class="ikon-dugme" id="hareket" type="button" aria-label="Hareket" aria-pressed="true" title="Hareket" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12l0-8M12 12l7 4M12 12l-7 4"/><circle cx="12" cy="12" r="1.6"/><path class="kapali" d="M4 4l16 16" style="display:none"/></svg>
+      <span class="dugme-yazi" id="hareket-yazi">Hareket</span>
+    </button>
+    <nav class="alt-cubuk" id="alt-cubuk" aria-label="Kurulum adımları" hidden></nav>
+  </header>
+
+  <main class="govde" id="govde">
+    <section class="sahne" id="sahne" aria-label="İki katlı asansörün 3B görünümü">
+      <canvas id="tuval" role="img" aria-label="İki katlı asansörün 3B görünümü"></canvas>
+      <div class="etiketler" id="etiketler" aria-hidden="true"></div>
+      <p class="durum-yazi" id="durum-yazi">Model yükleniyor…</p>
+      <!-- §9 D: model eski/eksik uyarısı (kalıcı); biçimi site.css .sahne-uyari -->
+      <p class="sahne-uyari" id="sahne-uyari" role="status" hidden></p>
+      <div class="sahne-arac" id="sahne-arac">
+        <button class="ikon-dugme" id="tekrar" type="button" aria-label="Adımı tekrar oynat" title="Tekrar oynat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>
+        </button>
+        <button class="ikon-dugme" id="sifirla" type="button" aria-label="Görünüşü sıfırla (R)" title="Görünüşü sıfırla (R)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4.5"/></svg>
+        </button>
+      </div>
+      <div class="gorunusler" id="gorunusler" role="group" aria-label="Görünüş açıları"></div>
+      <div class="sahne-ust" id="sahne-ust"></div>
+      <p class="ipucu" id="ipucu" hidden></p>
+    </section>
+
+    <section class="panel" id="panel" tabindex="-1" aria-labelledby="ekran-baslik">
+      <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="alt" id="alt">
+    <button class="gezin" id="onceki" type="button"><span aria-hidden="true">←</span> Önceki</button>
+    <!-- §9 O: ekran değişimi #duyuru'dan duyurulur ("Adım N / 19: <ad>"); sayaç ayrıca okunmasın diye canlı bölge değil -->
+    <span class="sayac" id="sayac"></span>
+    <button class="gezin ileri" id="sonraki" type="button">Sonraki <span aria-hidden="true">→</span></button>
+  </footer>
+
+  <div class="giris-katman" id="giris-katman">
+    <p class="giris-taslak" id="giris-taslak" hidden><span class="taslak">TASLAK</span></p>
+    <h1 id="giris-baslik">İki Katlı Asansör</h1>
+    <p id="giris-cumle"></p>
+    <!-- §9 D: site.js hazır olana dek kapalı (erken tık kaybolmasın) -->
+    <button class="buyuk" id="basla" type="button" disabled>Başla</button>
+  </div>
+
+  <p class="gizli" id="duyuru" role="status" aria-live="polite"></p>
+</div>
+
+<!-- Sıra sözleşmede sabit (SOZLESME.md §1.2): vendor → model → veri → site → ders → kopru (P4/P5: kol.js yok,
+     kopru.js portal köprüsü). Hepsi defer: belge sırasıyla, ayrıştırma bittikten sonra çalışır; site.js ilk
+     ekranı DOMContentLoaded'da (ders.js kaydolduktan, kopru.js ekran olayına bağlandıktan sonra) çizer.
+     model/model.js .gitignore'da (betikle üretilir): yoksa site çalışır, sahne "model yüklenemedi" yazar. -->
+<script defer src="vendor/three-paket.min.js"></script>
+<script defer src="model/model.js" id="model-betik"></script>
+<script defer src="veri.js" id="veri-betik"></script>
+<script defer src="site.js"></script>
+<script defer src="ders.js"></script>
+<script defer src="kopru.js"></script>
+<script defer src="kablo-rehber.js"></script>
+<script defer src="asansor.js"></script>
+</body>
+</html>

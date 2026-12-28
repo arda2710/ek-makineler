@@ -1,0 +1,9 @@
+/* makine sitelerinin üst çubuğundaki "bütün makineler" düğmesi */
+.tum-makineler { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-right: 2px; border-radius: 10px; color: inherit; }
+.tum-makineler svg { width: 22px; height: 22px; fill: #D6273A; }
+.tum-makineler:hover { background: rgba(214, 39, 58, .12); }
+.tum-makineler:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.tum-makineler span { display: none; }
+/* giriş ekranında üst çubuk gizli: düğme sol altta, sağ alttaki hareket düğmesinin karşısında yazısıyla durur */
+.uygulama[data-tur="giris"] .ust > a.tum-makineler { display: inline-flex !important; align-items: center; gap: 8px; position: fixed; z-index: 5; left: calc(16px + env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom)); width: auto; height: 44px; margin: 0; padding: 0 14px 0 11px; color: #23180F; background: #FFF8F0; box-shadow: 0 2px 8px rgba(35, 24, 15, .22); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.uygulama[data-tur="giris"] .tum-makineler span { display: inline; }

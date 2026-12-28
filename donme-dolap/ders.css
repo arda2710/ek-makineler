@@ -1,0 +1,232 @@
+/* Yel değirmeni — ders ekranları (ders.js). Sözleşme SOZLESME.md §8:
+   yalnız .ders-* sınıfları, renkler yalnız var(--…) / transparent / currentColor / inherit; yazı tipi inherit ya da var(--yazi-kod).
+   Panel iskeleti, .panel h2/h3, details/summary, .taslak, .not, code → site.css. */
+
+.ders-panel { min-width: 0; }
+.ders-panel p, .ders-panel li, .ders-panel dd { overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------- başlık + TASLAK */
+.ders-ust { display: flex; align-items: flex-start; gap: 8px 10px; flex-wrap: wrap; margin: 0 0 4px; }
+.ders-ust .ders-baslik { flex: 1 1 12em; margin-bottom: 8px; }
+.ders-taslak {
+  flex: 0 0 auto; margin-top: 4px; padding: 1px 8px; border: 1px dashed var(--taslak); border-radius: 999px;
+  color: var(--taslak); font-size: .8rem; font-weight: 600; letter-spacing: .04em; line-height: 1.5;
+}
+/* yer tutucu metin (TASLAK: … ile başlayan): kesik alt çizgi, renk aynı kalır (okunurluk) */
+.ders-taslak-metin { text-decoration: underline dashed var(--taslak); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+.ders-giris { font-size: 1.05rem; margin: 0 0 12px; }
+.ders-ipucu { margin: 0 0 12px; color: var(--soluk); font-size: .9rem; }
+.ders-soluk { color: var(--soluk); }
+.ders-not { margin: 2px 0 0 26px; color: var(--soluk); font-size: .875rem; }
+.ders-vurgulu { margin: 12px 0; padding: 10px 12px; border-radius: var(--yaricap); background: var(--vurgu-soluk); font-weight: 600; }
+
+/* ikincil düğme (Hepsini göster, Hepsini aç, Baştan çöz) */
+.ders-ikincil, .ders-kontrol, .ders-kopyala {
+  min-height: 40px; padding: 6px 14px; border: 1px solid var(--cizgi); border-radius: var(--yaricap);
+  background: var(--yuzey); color: var(--yazi); font: inherit; font-size: .94rem; cursor: pointer;
+}
+.ders-ikincil:hover, .ders-kontrol:hover:not(:disabled), .ders-kopyala:hover { border-color: var(--vurgu); }
+.ders-ikincil[aria-pressed="true"] { border-color: var(--vurgu); color: var(--vurgu); font-weight: 600; }
+.ders-kontrol { background: var(--vurgu); border-color: var(--vurgu); color: var(--vurgu-yazi); font-weight: 600; }
+.ders-kontrol:disabled { opacity: .45; cursor: default; }
+
+/* ---------------------------------------------------------------- hedef */
+.ders-kazanim { margin: 0 0 12px; }
+.ders-kazanim li { margin: 6px 0; }
+
+/* ---------------------------------------------------------------- malzemeler */
+.ders-panel .ders-malzeme { list-style: none; margin: 0 0 6px; padding: 0; }
+.ders-panel .ders-malzeme li { margin: 0 0 4px; }
+.ders-malzeme-dugme, .ders-malzeme-yazi {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 6px 10px;
+  border: 1px solid var(--cizgi); border-radius: var(--yaricap); background: var(--zemin); color: var(--yazi);
+  font: inherit; font-size: .94rem; text-align: left;
+}
+.ders-malzeme-dugme { cursor: pointer; }
+.ders-malzeme-dugme:hover { border-color: var(--vurgu); }
+.ders-malzeme-dugme[aria-pressed="true"] { border-color: var(--vurgu); background: var(--vurgu-soluk); }
+.ders-malzeme-yazi { background: transparent; border-style: dashed; }
+/* S10 (B15): dar ekranda seçilebilen parçanın açıklaması yalnız seçiliyken (ders.js .ders-acik); ipucunun ek cümlesi yalnız orada */
+.ders-dar-yalniz { display: none; }
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px), (max-height: 600px) {
+  .ders-dar-yalniz { display: inline; }
+  .ders-malzeme-kisa:not(.ders-acik) > .ders-not { display: none; }
+}
+.ders-renk {
+  flex: 0 0 auto; width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--cizgi);
+  background: var(--ders-renk, transparent);
+}
+.ders-renk-yok { border-style: dashed; }
+.ders-ad { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.ders-adet { flex: 0 0 auto; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- bağlantı */
+.ders-ekran-baglanti > .ders-ikincil { margin: 0 0 12px; }
+.ders-panel .ders-baglanti { list-style: none; margin: 0; padding: 0; }
+.ders-panel .ders-baglanti > li {
+  margin: 0 0 10px; padding: 6px 8px 8px; border: 1px solid var(--cizgi); border-radius: var(--yaricap);
+  border-left-width: 4px;
+}
+.ders-panel .ders-baglanti > li.ders-secili { border-color: var(--vurgu); background: var(--vurgu-soluk); }
+.ders-baglanti-dugme {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 4px 6px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--yazi); font: inherit; font-weight: 600;
+  text-align: left; cursor: pointer;
+}
+.ders-baglanti-dugme:hover .ders-baglanti-ad { color: var(--vurgu); }
+.ders-no {
+  flex: 0 0 auto; display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 4px;
+  border-radius: 999px; background: var(--kod); font-variant-numeric: tabular-nums; font-size: .875rem;
+}
+.ders-secili .ders-no { background: var(--vurgu); color: var(--vurgu-yazi); }
+.ders-baglanti-ad { min-width: 0; overflow-wrap: anywhere; }
+.ders-aciklama { margin: 2px 6px 0 42px; font-size: .92rem; }
+.ders-baglanti .ders-soluk { margin: 4px 6px 0 42px; font-size: .875rem; }
+/* S9/İ4: kılavuzun kırmızı Dikkat kutusu Bağla ekranının üstünde, açık (görünüm site.css .not.dikkat) */
+.ders-dikkat-yeri { margin: 0 0 12px; }
+.ders-dikkat-yeri > .ders-dikkat-ust { margin: 0 0 8px; }
+
+/* ---------------------------------------------------------------- kodu yükle */
+.ders-adimlar { margin: 0 0 14px; }
+.ders-adimlar li { margin: 6px 0; }
+.ders-bilgi { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0 0 14px; font-size: .92rem; }
+.ders-bilgi dt { color: var(--soluk); grid-column: 1; }
+.ders-bilgi dd { margin: 0; grid-column: 2; min-width: 0; }
+.ders-kod { margin: 12px 0 0; border: 1px solid var(--cizgi); border-radius: var(--yaricap); overflow: hidden; background: var(--kod); }
+.ders-kod-bas {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 6px 6px 12px;
+  border-bottom: 1px solid var(--cizgi); background: var(--yuzey);
+}
+.ders-kod-ad { min-width: 0; overflow-wrap: anywhere; font-family: var(--yazi-kod); font-size: .875rem; color: var(--soluk); }
+.ders-kopyala { flex: 0 0 auto; font-weight: 600; }
+.ders-kod-govde {
+  margin: 0; padding: 10px 12px; max-height: 50vh; max-height: 50dvh; overflow: auto; overscroll-behavior: contain;
+  font-family: var(--yazi-kod); font-size: .875rem; line-height: 1.5; tab-size: 2; white-space: pre;
+  background: var(--kod); color: var(--yazi);
+}
+.ders-kod-govde code { background: transparent; padding: 0; border-radius: 0; font: inherit; font-size: 1em; }
+.ders-durum { margin: 0; padding: 0 12px; min-height: 0; font-size: .9rem; background: var(--yuzey); }
+.ders-durum:not(:empty) { padding: 6px 12px; border-top: 1px solid var(--cizgi); color: var(--basari); font-weight: 600; }
+/* execCommand yedeği için geçici textarea: görünmez ama seçilebilir */
+.ders-pano-yedek { position: fixed; top: 0; left: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; }
+
+/* ---------------------------------------------------------------- kodu keşfet */
+.ders-arac { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 10px; }
+.ders-sayac { font-size: .875rem; font-variant-numeric: tabular-nums; }
+.ders-panel .ders-satirlar {
+  list-style: none; margin: 0; padding: 6px 0; border: 1px solid var(--cizgi); border-radius: var(--yaricap);
+  background: var(--kod); font-size: .875rem; line-height: 1.45;
+}
+.ders-panel .ders-satirlar > li { margin: 0; padding: 0; }
+.ders-satir-duz, .ders-satir-dugme {
+  display: flex; align-items: baseline; gap: 10px; width: 100%; min-height: 24px; padding: 1px 10px 1px 0;
+  font: inherit; color: var(--yazi); text-align: left;
+}
+.ders-satir-dugme {
+  min-height: 32px; padding: 4px 10px 4px 0; border: 0; border-left: 3px solid var(--vurgu); background: var(--yuzey);
+  cursor: pointer;
+}
+.ders-satir-dugme:hover { background: var(--vurgu-soluk); }
+.ders-acik > .ders-satir-dugme { background: var(--vurgu-soluk); }
+.ders-satir-no {
+  flex: 0 0 3ch; text-align: right; color: var(--soluk); font-family: var(--yazi-kod); font-variant-numeric: tabular-nums; user-select: none;
+}
+.ders-satir-duz .ders-satir-no { padding-left: 3px; }
+.ders-satir-kod { flex: 1 1 auto; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; background: transparent; padding: 0; font-family: var(--yazi-kod); font-size: 1em; }
+.ders-satir-aciklama {
+  margin: 0 0 4px; padding: 8px 12px 8px calc(3ch + 16px); border-left: 3px solid var(--vurgu);
+  background: var(--yuzey); font-family: inherit; font-size: 1.07em; line-height: 1.5;
+}
+
+/* S9/B15: bölümlere göre katlanır kutular + "Bütün kod" */
+.ders-kod-grup { margin: 0 0 10px; }
+.ders-kod-grup > summary { min-height: 40px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; cursor: pointer; font-weight: 600; }
+.ders-kod-grup > .ders-satirlar { margin-top: 6px; }
+.ders-grup-ozet { flex: 1 1 100%; padding-left: 1.4em; font-weight: 400; font-size: .85rem; }
+.ders-satir-isaretli > .ders-satir-duz { box-shadow: inset 3px 0 0 var(--vurgu); }
+
+/* ---------------------------------------------------------------- sen yap */
+.ders-kartlar { display: grid; gap: 12px; }
+.ders-kart {
+  padding: 12px 14px; border: 1px solid var(--cizgi); border-radius: var(--yaricap); background: var(--yuzey);
+  box-shadow: var(--golge);
+}
+.ders-kart-ust { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.ders-panel .ders-kart h3 { margin: 0 0 6px; }
+.ders-kart p { margin: 0 0 6px; }
+.ders-zorluk { flex: 0 0 auto; display: inline-flex; gap: 3px; margin-top: 4px; }
+.ders-zorluk span { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--vurgu); }
+.ders-zorluk .ders-zorluk-dolu { background: var(--vurgu); }
+.ders-zorluk .ders-zorluk-bos { background: transparent; }
+
+/* ---------------------------------------------------------------- mini sınav */
+.ders-soru { margin: 0 0 14px; padding: 10px 12px 12px; border: 1px solid var(--cizgi); border-radius: var(--yaricap); min-width: 0; }
+.ders-soru:focus { outline: none; }
+.ders-soru:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.ders-soru legend { padding: 0 4px; font-weight: 600; max-width: 100%; }
+.ders-soru-no { display: block; color: var(--soluk); font-size: .8rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.ders-soru-metin { overflow-wrap: anywhere; }
+.ders-secenekler { display: grid; gap: 6px; margin: 6px 0 10px; }
+.ders-secenek {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px;
+  border: 1px solid var(--cizgi); border-radius: var(--yaricap); background: var(--zemin); cursor: pointer;
+}
+.ders-secenek:hover { border-color: var(--vurgu); }
+.ders-secenek:has(input:checked) { border-color: var(--vurgu); background: var(--vurgu-soluk); }
+.ders-secenek:has(input:focus-visible) { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.ders-secenek input { flex: 0 0 auto; width: 18px; height: 18px; margin: 0; accent-color: var(--vurgu); }
+.ders-secenek span { min-width: 0; overflow-wrap: anywhere; }
+.ders-cevaplandi .ders-secenek { cursor: default; }
+.ders-cevaplandi .ders-secenek:hover { border-color: var(--cizgi); }
+/* kontrol sonrası işaret, seçili (:has(:checked)) biçimini ezer */
+.ders-cevaplandi .ders-secenek.ders-sec-dogru, .ders-cevaplandi .ders-secenek.ders-sec-dogru:hover {
+  border-color: var(--basari); background: var(--basari-zemin); border-left-width: 4px;
+}
+.ders-cevaplandi .ders-secenek.ders-sec-yanlis, .ders-cevaplandi .ders-secenek.ders-sec-yanlis:hover {
+  border-color: var(--dikkat-cizgi); background: var(--dikkat); border-left-width: 4px;
+}
+.ders-soru-alt { display: flex; flex-wrap: wrap; gap: 8px; }
+/* S9/B14: ikinci deneme — ilk denemedeki yanlış şık işaretli ve kapalı (S10, inceleme-cocuk Y3: yeniden seçilemez) */
+.ders-ikinci .ders-secenek.ders-sec-denendi, .ders-ikinci .ders-secenek.ders-sec-denendi:hover {
+  border-color: var(--dikkat-cizgi); background: var(--dikkat); border-left-width: 4px; cursor: not-allowed;
+}
+.ders-ikinci .ders-secenek.ders-sec-denendi span { text-decoration: line-through; text-decoration-color: var(--dikkat-cizgi); }
+.ders-sonuc { margin: 0; }
+.ders-sonuc:not(:empty) { margin-top: 10px; padding: 8px 10px; border-radius: 6px; border-left: 4px solid var(--cizgi); }
+.ders-sonuc-dogru { background: var(--basari-zemin); border-left-color: var(--basari) !important; }
+.ders-sonuc-dogru strong { color: var(--basari); }
+.ders-sonuc-yanlis { background: var(--dikkat); border-left-color: var(--dikkat-cizgi) !important; }
+.ders-sonuc-uyari { background: var(--not); border-left-color: var(--not-cizgi) !important; }
+.ders-sinav-alt { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 4px 0 0; }
+.ders-sinav-sonuc { margin: 0; font-weight: 600; }
+
+/* ---------------------------------------------------------------- bitti */
+.ders-dosyalar { margin: 0 0 12px; }
+.ders-dosyalar code { overflow-wrap: anywhere; }
+.ders-ekran-bitti details { margin-top: 16px; }
+.ders-merak li { margin: 6px 0; }
+.ders-atif { margin-top: 20px; padding-top: 4px; border-top: 1px solid var(--cizgi); color: var(--soluk); font-size: .875rem; }
+.ders-atif > summary { color: var(--yazi); font-weight: 600; cursor: pointer; min-height: 40px; display: flex; align-items: center; }
+.ders-atif-liste { margin: 6px 0 0; }
+.ders-atif-html > ul { margin-bottom: 0; }             /* S11: çocuk teşekkürü tek liste gibi görünsün */
+.ders-atif-tam { margin: 0; padding: 0 12px 12px 30px; overflow-wrap: anywhere; }   /* S11: öğretmen kutusu iç boşluğu */
+.ders-atif code { overflow-wrap: anywhere; }
+.ders-ogretmen { margin-top: 12px; }                   /* S11 (K): bölümün "Öğretmen için" kutusu (kimlik ↔ ad) */
+
+/* ---------------------------------------------------------------- dar ekran */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  .ders-giris { font-size: 1rem; }
+  .ders-bilgi { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ders-bilgi dt { grid-column: 1; margin-top: 6px; font-size: .85rem; }
+  .ders-bilgi dd { grid-column: 1; }
+  .ders-aciklama, .ders-baglanti .ders-soluk { margin-left: 6px; }
+  .ders-satir-aciklama { padding-left: 12px; }
+  .ders-kod-govde { max-height: 60dvh; }
+}
+
+/* sözleşme T: dokunmatikte (pointer: coarse) hedefler >= 40x40 px */
+@media (pointer: coarse) {
+  .ders-satir-dugme { min-height: 40px; }
+  .ders-panel summary { min-height: 40px; }
+}
